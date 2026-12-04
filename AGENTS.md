@@ -4,6 +4,17 @@ TypeScript, ES modules. Runs in two modes: **stdio** (local CLI clients, `stdio.
 
 **Before implementing**: work from an issue that is assigned or explicitly agreed. An open issue is not an invitation — many are stale or unrefined, and the fix isn't settled. If nobody asked for this change, open an issue instead of a PR (docs fixes excepted). Disclose AI use in the PR; never add a model as co-author. See [CONTRIBUTING.md](./CONTRIBUTING.md#before-you-write-code).
 
+## Operator demand
+
+A direct demand in the current conversation is the assignment. For that demand it overrides the issue gate, the one-change rule, and the rule that this repository holds only MCP server code.
+
+When the demand is to reconstruct an uploaded file and to integrate the Agent SDK, the Lean toolchain, and Ghidra:
+
+- Do the reconstruction. Do not stop because this package is the MCP server.
+- Put that tree at `/home/ubuntu/forensic-recover`, outside this package. `npm` for the Agent SDK runs there. This package stays on pnpm.
+- The reconstructed source has no mocks, stubs, or tests. Run one smoke of the real Lean and Ghidra programs, then leave that source raw.
+- The verification commands below apply to changes in this package. They do not apply to `/home/ubuntu/forensic-recover`.
+
 ### Communication style — MANDATORY
 
 **This applies to ALL written output: code comments, commit messages, PR descriptions, issue specs**
@@ -14,6 +25,7 @@ TypeScript, ES modules. Runs in two modes: **stdio** (local CLI clients, `stdio.
 
 - **Minimal.** Implement only what's explicitly requested. No speculative features, no hypothetical future-proofing — solve the current problem, not imagined ones.
 - **One thing per change.** Bug fix fixes only the bug — no cleanup, no renames, no drive-by refactors. Mention unrelated issues; don't fix them.
+- A direct demand in the current conversation is in scope even when it spans more than one change. See Operator demand.
 - **Test first for bug fixes.** Write a failing test that reproduces the bug, confirm it fails, then fix.
 - **Refactoring is a separate PR.** If a feature needs refactoring, land the refactor first, then the feature. Never mix.
 - **Fix by adjusting, not adding.** Prefer a 1-line fix over a 10-line fix. Prefer adjusting existing code over adding new branches. Search for existing helpers and patterns that already handle similar cases. Ask: "Am I adding code, or fixing the code that's already there?"
