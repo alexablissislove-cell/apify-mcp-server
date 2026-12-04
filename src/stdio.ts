@@ -39,6 +39,7 @@ import type { ApifyRequestParams, Input, ServerModeOption, TelemetryEnv, ToolSel
 import { isApiTokenRequired } from './utils/auth.js';
 import { parseCommaSeparatedList } from './utils/generic.js';
 import { injectMcpSessionId } from './utils/mcp.js';
+import { loadOnePasswordEnv } from './utils/onepassword_env.js';
 import { parseServerMode } from './utils/server_mode.js';
 import { getPackageVersion } from './utils/version.js';
 
@@ -77,6 +78,7 @@ function getTokenFromAuthFile(): string | undefined {
 }
 
 log.setLevel(log.LEVELS.ERROR);
+loadOnePasswordEnv();
 const packageVersion = getPackageVersion() ?? '0.0.0';
 
 // Parse command line arguments using yargs

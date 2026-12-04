@@ -2,6 +2,8 @@
  * Env var sanitization and missing-var reporting for the eval harness.
  */
 
+import { loadOnePasswordEnv } from '../src/utils/onepassword_env.js';
+
 /**
  * Strips control characters, trims whitespace, and removes surrounding double quotes.
  * CI secrets often contain trailing newlines or invisible control chars that break HTTP headers.
@@ -56,6 +58,9 @@ function redact(value?: string | null): string {
  * Must be called before constructing any client that reads them.
  */
 export function sanitizeProcessEnv(): void {
+    if (process.env.OP_SERVICE_ACCOUNT_TOKEN && !process.env.VITEST) {
+        loadOnePasswordEnv();
+    }
     for (const key of ENV_KEYS_TO_SANITIZE) {
         const raw = process.env[key];
         if (raw != null) {

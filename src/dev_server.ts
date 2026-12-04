@@ -39,6 +39,7 @@ import { resolvePaymentProvider } from './payments/index.js';
 import { sanitizeMezmoMessage } from './utils/logging.js';
 import { injectMcpSessionId } from './utils/mcp.js';
 import { getRequestOriginForClient } from './utils/mcp_clients.js';
+import { loadOnePasswordEnv } from './utils/onepassword_env.js';
 import { parseServerMode } from './utils/server_mode.js';
 
 // DEV ONLY. This is a local dev/standby-emulation server, not the hosted HTTP server.
@@ -49,6 +50,10 @@ import { parseServerMode } from './utils/server_mode.js';
 //
 // Default telemetry to the DEV Segment source so local tool calls never land in PROD
 // analytics. Still overridable by an explicit TELEMETRY_ENV (e.g. PROD) in the env.
+// Unit tests import this module; skip the network load there.
+if (!process.env.VITEST) {
+    loadOnePasswordEnv();
+}
 process.env.TELEMETRY_ENV ??= 'DEV';
 
 /**

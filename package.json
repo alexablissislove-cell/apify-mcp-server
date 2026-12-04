@@ -127,6 +127,7 @@
     "check:widgets": "tsx scripts/check_widgets.ts",
     "test": "pnpm run test:unit",
     "test:unit": "vitest run tests/unit",
+    "healthcheck": "python3 scripts/onepassword_env.py --healthcheck",
     "test:integration": "pnpm run build && vitest run tests/integration",
     "test:integration:stdio": "pnpm run build && vitest run tests/integration/stdio.test.ts",
     "test:integration:streamable": "pnpm run build && vitest run tests/integration/actor.server_streamable.test.ts",
